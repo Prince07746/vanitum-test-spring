@@ -14,6 +14,14 @@ public class TestController {
   private static final String NAME = "vanitum-test-spring";
   private final RestTemplate rest = new RestTemplate();
 
+  @GetMapping("/")
+  public Map<String, Object> index() {
+    return Map.of(
+        "service", NAME,
+        "status", "ok",
+        "routes", new String[]{"/health", "/env", "/call/{slug}", "/chain/{slug1}/{slug2}"});
+  }
+
   @GetMapping("/health")
   public Map<String, String> health() {
     return Map.of(
